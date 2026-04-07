@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>YCCE - Department of Information Technology</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--gold:#F5A623;--gd:#C8830A;--gl:#FFD080;--n:#0D1B2E;--n2:#152238;--n3:#1E2F47;--n4:#243550;--w:#fff;--gr:#94A3B8;--lb:#F4F6F9;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:#0D1B2E;color:#fff;overflow-x:hidden;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:18px 24px;background:rgba(13,27,46,0.95);backdrop-filter:blur(12px);border-bottom:2px solid #F5A623;}
+.logo{font-family:'Sora',sans-serif;font-weight:800;font-size:22px;color:#F5A623;}
+.hbtn{background:none;border:none;cursor:pointer;display:flex;flex-direction:column;gap:5px;}
+.hbtn span{display:block;width:26px;height:2px;background:#fff;border-radius:2px;transition:.3s;}
+.hbtn.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hbtn.open span:nth-child(2){opacity:0;}
+.hbtn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.mmenu{position:fixed;top:64px;left:0;right:0;z-index:99;background:#152238;max-height:0;overflow:hidden;transition:max-height .4s;}
+.mmenu.open{max-height:500px;}
+.mmenu a{display:block;padding:14px 28px;color:#fff;text-decoration:none;font-size:16px;border-bottom:1px solid rgba(255,255,255,0.07);}
+.mmenu a:hover{color:#F5A623;}
+#hero{min-height:100vh;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:100px 24px 60px;text-align:center;overflow:hidden;background:linear-gradient(160deg,#0D1B2E,#152238,#0a1520);}
+#dotCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.badge{position:relative;display:inline-block;border:1.5px solid #F5A623;border-radius:50px;padding:8px 20px;font-size:12px;font-weight:600;letter-spacing:2px;color:#F5A623;text-transform:uppercase;margin-bottom:24px;animation:fup .8s ease both;}
+.htitle{position:relative;font-family:'Sora',sans-serif;font-size:clamp(30px,8vw,52px);font-weight:700;line-height:1.2;animation:fup .9s .1s ease both;}
+.htitle span{color:#F5A623;}
+.hsub{position:relative;margin-top:18px;font-size:15px;color:#94A3B8;max-width:420px;line-height:1.7;animation:fup 1s .2s ease both;}
+.hbtns{position:relative;margin-top:36px;display:flex;flex-direction:column;gap:14px;width:100%;max-width:340px;animation:fup 1s .3s ease both;}
+.bp{background:#F5A623;color:#0D1B2E;border:none;border-radius:10px;padding:16px 24px;font-size:16px;font-weight:700;font-family:'Sora',sans-serif;cursor:pointer;}
+.bo{background:transparent;color:#F5A623;border:1.5px solid #F5A623;border-radius:10px;padding:15px 24px;font-size:16px;font-weight:600;font-family:'Sora',sans-serif;cursor:pointer;}
+#stats{background:#152238;display:grid;grid-template-columns:1fr 1fr;}
+.si{padding:40px 16px;text-align:center;border-right:1px solid rgba(255,255,255,0.07);border-bottom:1px solid rgba(255,255,255,0.07);}
+.si:nth-child(2){border-right:none;}
+.si:nth-child(3){border-bottom:none;}
+.si:nth-child(4){border-right:none;border-bottom:none;}
+.sn{font-family:'Sora',sans-serif;font-size:44px;font-weight:800;color:#F5A623;line-height:1;}
+.sl{margin-top:8px;font-size:13px;color:#94A3B8;line-height:1.5;}
+section{padding:72px 24px;}
+.stag{font-size:11px;font-weight:700;letter-spacing:3px;color:#F5A623;text-transform:uppercase;margin-bottom:12px;}
+.stitle{font-family:'Sora',sans-serif;font-size:clamp(24px,6vw,36px);font-weight:700;color:#1A1A2E;line-height:1.25;}
+.stitle.l{color:#fff;}
+.sdesc{margin-top:14px;color:#64748B;font-size:15px;line-height:1.75;}
+.sdesc.l{color:#94A3B8;}
+#about{background:#F4F6F9;}
+.atext{margin-top:16px;color:#475569;font-size:15px;line-height:1.8;}
+.ahls{margin-top:28px;display:flex;flex-direction:column;gap:14px;}
+.ahl{display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 2px 8px rgba(0,0,0,0.06);}
+.adot{width:10px;height:10px;border-radius:50%;background:#F5A623;flex-shrink:0;}
+.ahl span{font-size:14px;color:#374151;font-weight:500;}
+#features{background:#fff;}
+.fgrid{margin-top:32px;display:flex;flex-direction:column;gap:18px;}
+.fc{background:#fff;border:1px solid #E8EDF2;border-radius:16px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,0.05);}
+.fic{width:52px;height:52px;border-radius:14px;background:#FEF3DC;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px;}
+.ft{font-size:17px;font-weight:700;color:#1A1A2E;margin-bottom:8px;}
+.fd{font-size:14px;color:#64748B;line-height:1.7;}
+#programs{background:#F4F6F9;}
+.plist{margin-top:32px;display:flex;flex-direction:column;gap:18px;}
+.pc{background:#fff;border-radius:16px;padding:24px;box-shadow:0 2px 10px rgba(0,0,0,0.06);}
+.pseat{font-size:12px;font-weight:700;color:#F5A623;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px;}
+.pname{font-size:18px;font-weight:700;color:#1A1A2E;margin-bottom:6px;}
+.pdur{font-size:13px;color:#64748B;margin-bottom:12px;}
+.pdesc{font-size:14px;color:#64748B;line-height:1.7;margin-bottom:14px;}
+.plink{color:#F5A623;font-size:14px;font-weight:600;text-decoration:none;}
+#faculty{background:#152238;}
+.fygrid{margin-top:32px;display:flex;flex-direction:column;gap:16px;}
+.fyc{background:#1E2F47;border-radius:16px;padding:20px;display:flex;align-items:center;gap:16px;border:1px solid rgba(255,255,255,0.07);}
+.fya{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#C8830A,#F5A623);display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-size:18px;font-weight:800;color:#0D1B2E;flex-shrink:0;}
+.fyn{font-size:16px;font-weight:700;color:#fff;margin-bottom:4px;}
+.fyr{font-size:13px;color:#F5A623;margin-bottom:3px;}
+.fys{font-size:12px;color:#94A3B8;}
+#alumni{background:#0D1B2E;}
+.tc{background:#1E2F47;border-radius:20px;padding:32px 28px;border:1px solid rgba(255,255,255,0.08);display:none;}
+.tc.active{display:block;}
+.qi{font-size:44px;color:#C8830A;font-family:Georgia,serif;line-height:1;margin-bottom:16px;}
+.tt{font-size:15px;line-height:1.9;color:#CBD5E1;font-style:italic;}
+.an{font-size:16px;font-weight:700;color:#F5A623;margin-top:20px;}
+.ai{font-size:13px;color:#94A3B8;margin-top:4px;}
+.tnav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:24px;}
+.tb{width:44px;height:44px;border-radius:50%;border:1.5px solid #94A3B8;background:transparent;color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.tdots{display:flex;gap:8px;align-items:center;}
+.tdot{width:8px;height:8px;border-radius:50%;background:#94A3B8;cursor:pointer;border:none;}
+.tdot.active{background:#F5A623;width:24px;border-radius:4px;}
+#contact{background:#F4F6F9;}
+.ccards{margin-top:32px;display:flex;flex-direction:column;gap:16px;}
+.ccard{background:#fff;border-radius:16px;padding:22px;box-shadow:0 2px 10px rgba(0,0,0,0.06);display:flex;align-items:flex-start;gap:14px;}
+.cico{width:48px;height:48px;border-radius:12px;background:#FEF3DC;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.clbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#F5A623;margin-bottom:4px;}
+.cval{font-size:14px;color:#374151;line-height:1.6;}
+footer{background:#152238;padding:32px 24px;text-align:center;border-top:1px solid rgba(255,255,255,0.08);}
+.flogo{font-family:'Sora',sans-serif;font-size:20px;font-weight:800;color:#F5A623;margin-bottom:8px;}
+.fdept{font-size:13px;color:#94A3B8;margin-bottom:16px;}
+.flinks{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;margin-bottom:20px;}
+.flinks a{color:#94A3B8;text-decoration:none;font-size:13px;}
+.flinks a:hover{color:#F5A623;}
+.fcopy{font-size:12px;color:#4A5568;}
+#fab{position:fixed;bottom:28px;right:24px;z-index:200;width:56px;height:56px;border-radius:50%;background:#F5A623;border:none;cursor:pointer;font-size:24px;box-shadow:0 4px 20px rgba(245,166,35,0.5);color:#0D1B2E;}
+#cbox{display:none;position:fixed;bottom:96px;right:20px;z-index:300;width:calc(100vw - 40px);max-width:360px;background:#1E2F47;border-radius:20px;box-shadow:0 8px 40px rgba(0,0,0,0.6);border:1px solid rgba(245,166,35,0.3);overflow:hidden;}
+.chdr{background:linear-gradient(135deg,#0D1B2E,#1E2F47);padding:16px 18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(245,166,35,0.2);}
+.cico2{width:40px;height:40px;border-radius:50%;background:#F5A623;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.cnm{font-weight:700;color:#fff;font-size:15px;}
+.cst{font-size:11px;color:#4ade80;display:flex;align-items:center;gap:5px;margin-top:2px;}
+.cstd{width:7px;height:7px;background:#4ade80;border-radius:50%;display:inline-block;}
+#ccls{margin-left:auto;background:none;border:none;color:#94A3B8;font-size:26px;cursor:pointer;line-height:1;}
+#cmsgs{height:300px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;}
+.mbot{display:flex;justify-content:flex-start;}
+.musr{display:flex;justify-content:flex-end;}
+.bbot{max-width:84%;padding:11px 15px;border-radius:18px 18px 18px 4px;background:#243550;color:#fff;font-size:13px;line-height:1.65;}
+.busr{max-width:84%;padding:11px 15px;border-radius:18px 18px 4px 18px;background:#F5A623;color:#0D1B2E;font-size:13px;line-height:1.65;font-weight:600;}
+#qbtns{padding:8px 12px;display:flex;flex-wrap:wrap;gap:7px;border-top:1px solid rgba(255,255,255,0.06);}
+.qb{background:rgba(245,166,35,0.12);border:1px solid rgba(245,166,35,0.35);color:#F5A623;border-radius:20px;padding:6px 12px;font-size:12px;cursor:pointer;white-space:nowrap;}
+.qb:hover{background:rgba(245,166,35,0.25);}
+.cinrow{padding:12px;border-top:1px solid rgba(255,255,255,0.08);display:flex;gap:8px;}
+#cinput{flex:1;background:#0D1B2E;border:1px solid rgba(245,166,35,0.3);border-radius:10px;padding:10px 14px;color:#fff;font-size:14px;outline:none;font-family:'Inter',sans-serif;}
+#cinput::placeholder{color:#4A5568;}
+#csend{background:#F5A623;border:none;border-radius:10px;width:42px;height:42px;cursor:pointer;font-size:16px;color:#0D1B2E;}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s;}
+.rv.vis{opacity:1;transform:translateY(0);}
+@keyframes fup{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">YCCE</div>
+  <button class="hbtn" id="hbtn"><span></span><span></span><span></span></button>
+</nav>
+<div class="mmenu" id="mmenu">
+  <a href="#hero">Home</a><a href="#about">About</a><a href="#features">Why IT</a>
+  <a href="#programs">Programs</a><a href="#faculty">Faculty</a><a href="#alumni">Alumni</a><a href="#contact">Contact</a>
+</div>
+
+<section id="hero">
+  <canvas id="dotCanvas"></canvas>
+  <div class="badge">Yeshwantrao Chavan College of Engineering · Nagpur</div>
+  <h1 class="htitle">Department of<br><span>Information<br>Technology</span></h1>
+  <p class="hsub">Shaping the future through innovation, research, and excellence in information technology.</p>
+  <div class="hbtns">
+    <button class="bp" onclick="document.getElementById('programs').scrollIntoView({behavior:'smooth'})">Explore Programs</button>
+    <button class="bo" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Learn More</button>
+  </div>
+</section>
+
+<div id="stats">
+  <div class="si rv"><div class="sn" id="s1">0+</div><div class="sl">Years of<br>Excellence</div></div>
+  <div class="si rv"><div class="sn" id="s2">0+</div><div class="sl">Expert Faculty</div></div>
+  <div class="si rv"><div class="sn" id="s3">0+</div><div class="sl">Students<br>Enrolled</div></div>
+  <div class="si rv"><div class="sn" id="s4">0%</div><div class="sl">Placement Rate</div></div>
+</div>
+
+<section id="about">
+  <div class="rv">
+    <div class="stag">About Us</div>
+    <h2 class="stitle">Pioneering Information Technology Education</h2>
+    <p class="atext">The Department of Information Technology at YCCE has been at the forefront of IT education, consistently producing industry-ready graduates equipped with cutting-edge skills. Established with a vision to bridge academia and industry, our department fosters a culture of innovation and lifelong learning.</p>
+    <p class="atext" style="margin-top:12px;">Our state-of-the-art infrastructure, experienced faculty, and strong industry partnerships create the ideal environment for students to excel in the ever-evolving world of Information Technology.</p>
+    <div class="ahls">
+      <div class="ahl"><div class="adot"></div><span>NBA Accredited Programs aligned to industry needs</span></div>
+      <div class="ahl"><div class="adot"></div><span>Active research groups in Cloud, IoT, AI & Cybersecurity</span></div>
+      <div class="ahl"><div class="adot"></div><span>Strong MoUs with leading IT companies</span></div>
+      <div class="ahl"><div class="adot"></div><span>Dedicated placement cell with 95%+ success rate</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="rv"><div class="stag">Why Choose IT</div><h2 class="stitle">Excellence in Every Dimension</h2></div>
+  <div class="fgrid">
+    <div class="fc rv"><div class="fic">🎓</div><div class="ft">Academic Excellence</div><div class="fd">NBA accredited programs with curriculum aligned to industry needs and emerging technologies like Cloud, Blockchain and AI.</div></div>
+    <div class="fc rv"><div class="fic">🏆</div><div class="ft">Research & Innovation</div><div class="fd">Active research groups in Cloud Computing, IoT, Cybersecurity, and Data Science with funded government projects.</div></div>
+    <div class="fc rv"><div class="fic">🤝</div><div class="ft">Industry Connect</div><div class="fd">Strong ties with TCS, Infosys, Wipro, and startups ensuring internships, placements, and collaborative projects.</div></div>
+    <div class="fc rv"><div class="fic">💡</div><div class="ft">Student Development</div><div class="fd">Coding clubs, hackathons, workshops, and entrepreneurship programs to nurture well-rounded IT professionals.</div></div>
+    <div class="fc rv"><div class="fic">🖥️</div><div class="ft">Modern Infrastructure</div><div class="fd">High-performance computing labs, cloud-connected systems, and dedicated research facilities for practical learning.</div></div>
+  </div>
+</section>
+
+<section id="programs">
+  <div class="rv"><div class="stag">Our Programs</div><h2 class="stitle">Academic Programs</h2><p class="sdesc">Choose from our comprehensive range of undergraduate and postgraduate programs.</p></div>
+  <div class="plist">
+    <div class="pc rv"><div class="pseat">🎓 120 SEATS</div><div class="pname">B.Tech in Information Technology</div><div class="pdur">🕐 4 Years</div><div class="pdesc">Comprehensive undergraduate program covering core IT fundamentals, software development, networking, cloud computing, and emerging technologies.</div><a class="plink" href="#">Learn More →</a></div>
+    <div class="pc rv"><div class="pseat">🎓 18 SEATS</div><div class="pname">M.Tech in Information Technology</div><div class="pdur">🕐 2 Years</div><div class="pdesc">Advanced postgraduate program with specializations in Cloud Computing, Network Security, Data Science, and Enterprise Systems.</div><a class="plink" href="#">Learn More →</a></div>
+    <div class="pc rv"><div class="pseat">🎓 Ph.D Program</div><div class="pname">Ph.D in Information Technology</div><div class="pdur">🕐 3–5 Years</div><div class="pdesc">Research-focused doctoral program with opportunities in AI, IoT, Cybersecurity, and Smart Systems.</div><a class="plink" href="#">Learn More →</a></div>
+  </div>
+</section>
+
+<section id="faculty">
+  <div class="rv"><div class="stag">Our Team</div><h2 class="stitle l">Meet Our Faculty</h2><p class="sdesc l">Experienced educators and researchers driving excellence in Information Technology.</p></div>
+  <div class="fygrid" id="fygrid"></div>
+</section>
+
+<section id="alumni">
+  <div class="rv"><div class="stag">Testimonials</div><h2 class="stitle l">What Our Alumni Say</h2></div>
+  <div class="rv" style="margin-top:32px;">
+    <div id="tcon"></div>
+    <div class="tnav">
+      <button class="tb" id="tprev">&#8249;</button>
+      <div class="tdots" id="tdots"></div>
+      <button class="tb" id="tnext">&#8250;</button>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="rv"><div class="stag">Get In Touch</div><h2 class="stitle">Contact Us</h2><p class="sdesc">Reach out to the Department of Information Technology, YCCE.</p></div>
+  <div class="ccards rv">
+    <div class="ccard"><div class="cico">📍</div><div><div class="clbl">Address</div><div class="cval">Department of Information Technology,<br>YCCE, Hingna Road, Nagpur – 441 110, Maharashtra</div></div></div>
+    <div class="ccard"><div class="cico">📧</div><div><div class="clbl">Email</div><div class="cval">it.dept@ycce.edu</div></div></div>
+    <div class="ccard"><div class="cico">📞</div><div><div class="clbl">Phone</div><div class="cval">+91-712-2801186</div></div></div>
+    <div class="ccard"><div class="cico">🕐</div><div><div class="clbl">Office Hours</div><div class="cval">Monday – Saturday: 9:00 AM – 5:00 PM</div></div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="flogo">YCCE</div>
+  <div class="fdept">Department of Information Technology</div>
+  <div class="flinks"><a href="#hero">Home</a><a href="#about">About</a><a href="#programs">Programs</a><a href="#faculty">Faculty</a><a href="#alumni">Alumni</a><a href="#contact">Contact</a></div>
+  <div class="fcopy">© 2025 Yeshwantrao Chavan College of Engineering, Nagpur. All rights reserved.</div>
+</footer>
+
+<button id="fab">💬</button>
+
+<div id="cbox">
+  <div class="chdr">
+    <div class="cico2">🤖</div>
+    <div><div class="cnm">YCCE IT Assistant</div><div class="cst"><span class="cstd"></span>Online</div></div>
+    <button id="ccls">×</button>
+  </div>
+  <div id="cmsgs"></div>
+  <div id="qbtns"></div>
+  <div class="cinrow">
+    <input id="cinput" type="text" placeholder="Type your question..."/>
+    <button id="csend">➤</button>
+  </div>
+</div>
+
+<script>
+// FACULTY
+var faculty=[
+  {n:"Prof. Rajesh Dharmik",r:"Head of Department",s:"Cloud Computing & Distributed Systems",i:"RD"},
+  {n:"Mrs. Kirti G. Walke",r:"Associate Professor",s:"Cybersecurity & Network Engineering",i:"KW"},
+  {n:"Mrs. Monali S. Thakre",r:"Associate Professor",s:"Data Science & Machine Learning",i:"MT"},
+  {n:"Mr. Nikhil P. Sawarkar",r:"Assistant Professor",s:"IoT & Embedded Systems",i:"NS"},
+  {n:"Mrs. Shraddha S. Gugulothu",r:"Assistant Professor",s:"Software Engineering & Agile",i:"SG"},
+  {n:"Mrs. Priti V. Matre",r:"Assistant Professor",s:"Web Technologies & Full Stack",i:"PM"},
+  {n:"Ms. Pooja G. Dhawane",r:"Assistant Professor",s:"Artificial Intelligence & NLP",i:"PD"},
+  {n:"Ms. Babul B. Mandal",r:"Assistant Professor",s:"Database Systems & Big Data",i:"BM"},
+  {n:"Dr. Amol D. Gaikwad",r:"Associate Professor",s:"Research & Advanced Computing",i:"AG"}
+];
+var fg=document.getElementById('fygrid');
+faculty.forEach(function(f){
+  var d=document.createElement('div');
+  d.className='fyc rv';
+  d.innerHTML='<div class="fya">'+f.i+'</div><div><div class="fyn">'+f.n+'</div><div class="fyr">'+f.r+'</div><div class="fys">'+f.s+'</div></div>';
+  fg.appendChild(d);
+});
+
+// TESTIMONIALS
+var tdata=[
+  {t:"The IT department at YCCE gave me a rock-solid foundation in cloud and networking. The hands-on lab sessions were invaluable for my career.",n:"Rahul Mehta",i:"B.Tech IT, Batch 2022 · Cloud Architect at Microsoft"},
+  {t:"From day one, the faculty encouraged us to think beyond textbooks. The hackathon exposure here is truly unmatched.",n:"Priyanka Iyer",i:"B.Tech IT, Batch 2021 · Software Engineer at Google"},
+  {t:"YCCE IT shaped not just my technical skills but also my problem-solving mindset. The department truly nurtures future-ready engineers.",n:"Akash Bhosale",i:"B.Tech IT, Batch 2023 · Product Manager at Flipkart"},
+  {t:"The industry connect programs gave me internship opportunities that directly led to my placement. Forever grateful to YCCE IT.",n:"Sneha Tiwari",i:"M.Tech IT, Batch 2022 · Research Engineer at TCS Innovation Lab"}
+];
+var tidx=0;
+var tcon=document.getElementById('tcon');
+var tdotsEl=document.getElementById('tdots');
+tdata.forEach(function(t,i){
+  var c=document.createElement('div');
+  c.className='tc'+(i===0?' active':'');
+  c.innerHTML='<div class="qi">❝</div><div class="tt">"'+t.t+'"</div><div class="an">'+t.n+'</div><div class="ai">'+t.i+'</div>';
+  tcon.appendChild(c);
+  var dot=document.createElement('button');
+  dot.className='tdot'+(i===0?' active':'');
+  dot.onclick=function(){showT(i);};
+  tdotsEl.appendChild(dot);
+});
+function showT(n){
+  tidx=(n+tdata.length)%tdata.length;
+  document.querySelectorAll('.tc').forEach(function(c,i){c.classList.toggle('active',i===tidx);});
+  document.querySelectorAll('.tdot').forEach(function(d,i){d.classList.toggle('active',i===tidx);});
+}
+document.getElementById('tnext').onclick=function(){showT(tidx+1);};
+document.getElementById('tprev').onclick=function(){showT(tidx-1);};
+
+// NAV
+var hbtn=document.getElementById('hbtn');
+var mmenu=document.getElementById('mmenu');
+hbtn.onclick=function(){hbtn.classList.toggle('open');mmenu.classList.toggle('open');};
+mmenu.querySelectorAll('a').forEach(function(a){a.onclick=function(){hbtn.classList.remove('open');mmenu.classList.remove('open');};});
+
+// SCROLL REVEAL
+var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('vis');});},{threshold:0.1});
+document.querySelectorAll('.rv').forEach(function(el){obs.observe(el);});
+
+// COUNTERS
+function animCount(el,target,suf){
+  var start=null;
+  function step(ts){if(!start)start=ts;var p=Math.min((ts-start)/1800,1);el.textContent=Math.floor(p*target)+suf;if(p<1)requestAnimationFrame(step);}
+  requestAnimationFrame(step);
+}
+var sobs=new IntersectionObserver(function(entries){
+  if(entries[0].isIntersecting){
+    animCount(document.getElementById('s1'),40,'+');
+    animCount(document.getElementById('s2'),9,'+');
+    animCount(document.getElementById('s3'),800,'+');
+    animCount(document.getElementById('s4'),95,'%');
+    sobs.disconnect();
+  }
+},{threshold:0.3});
+sobs.observe(document.getElementById('stats'));
+
+// DOT CANVAS
+(function(){
+  var canvas=document.getElementById('dotCanvas');
+  var ctx=canvas.getContext('2d');
+  var W,H,dots=[];
+  function resize(){W=canvas.width=canvas.offsetWidth;H=canvas.height=canvas.offsetHeight;}
+  resize();
+  window.addEventListener('resize',resize);
+  for(var i=0;i<55;i++)dots.push({x:Math.random()*2000,y:Math.random()*1200,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*2.5+0.8});
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    dots.forEach(function(d){d.x+=d.vx;d.y+=d.vy;if(d.x<0||d.x>W)d.vx*=-1;if(d.y<0||d.y>H)d.vy*=-1;ctx.beginPath();ctx.arc(d.x,d.y,d.r,0,Math.PI*2);ctx.fillStyle='rgba(245,166,35,0.55)';ctx.fill();});
+    for(var i=0;i<dots.length;i++){for(var j=i+1;j<dots.length;j++){var dx=dots[i].x-dots[j].x,dy=dots[i].y-dots[j].y,dist=Math.sqrt(dx*dx+dy*dy);if(dist<140){ctx.beginPath();ctx.moveTo(dots[i].x,dots[i].y);ctx.lineTo(dots[j].x,dots[j].y);ctx.strokeStyle='rgba(245,166,35,'+(0.12*(1-dist/140))+')';ctx.lineWidth=0.8;ctx.stroke();}}}
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// CHATBOT
+var faqs=[
+  {k:["hi","hii","hello","hey","namaste"],a:"Hello! 👋 Welcome to YCCE IT Department. How can I help you today?"},
+  {k:["hod","head","rajesh","dharmik","director"],a:"👨‍💼 HOD of IT Department is <b>Prof. Rajesh Dharmik</b>. He leads the department with a vision of excellence in IT education."},
+  {k:["subject","syllabus","course","curriculum","topics"],a:"📚 Key subjects:<br>• Programming (C, C++, Java, Python)<br>• DBMS<br>• Computer Networks (CN)<br>• OOP<br>• Operating Systems<br>• Web Technologies<br>• Data Structures<br>• Cloud Computing & Cybersecurity"},
+  {k:["dbms","database"],a:"🗄️ <b>DBMS</b> = Study of databases — create, manage, and query data.<br>Topics: SQL, ER diagrams, normalization, transactions."},
+  {k:["cn","network","networking"],a:"🌐 <b>CN</b> = How computers communicate over a network.<br>Topics: OSI model, TCP/IP, routing, HTTP, FTP, DNS."},
+  {k:["oop","object oriented","oops"],a:"💻 <b>OOP</b> = Programming using objects.<br>Concepts: Classes, Objects, Inheritance, Polymorphism, Encapsulation."},
+  {k:["achievement","award","recognition","ranking"],a:"🏆 Achievements:<br>• NBA Accreditation<br>• 95%+ placement rate<br>• Hackathon wins<br>• Funded research projects<br>• Best Department Award at YCCE"},
+  {k:["facilit","lab","classroom","infrastructure","internet"],a:"🏫 Facilities:<br>• Computer Labs<br>• Cloud Computing Lab<br>• Networking Lab<br>• High-speed Wi-Fi<br>• Smart Classrooms<br>• Digital Library"},
+  {k:["activit","workshop","seminar","event","hackathon"],a:"🎯 Activities:<br>• Technical Workshops<br>• Hackathons & Coding Competitions<br>• Guest Lectures<br>• Project Exhibitions<br>• Tech Fests<br>• Placement Drives"},
+  {k:["project","software","web project"],a:"🛠️ Student Projects:<br>• Web Apps & Portals<br>• Mobile Apps<br>• IoT Smart Systems<br>• AI/ML Projects<br>• Cybersecurity Tools<br>• Cloud Solutions"},
+  {k:["student","how many","enrolled","strength"],a:"👨‍🎓 IT Department:<br>• <b>800+ students</b> enrolled<br>• B.Tech IT: 120 seats/year<br>• M.Tech IT: 18 seats/year<br>• Ph.D scholars"},
+  {k:["vision","future goal"],a:"🌟 <b>Vision:</b><br><i>To be a centre of excellence in IT education, producing globally competent engineers who contribute to society.</i>"},
+  {k:["mission","objective"],a:"🎯 <b>Mission:</b><br>• Quality education aligned with industry<br>• Foster research & innovation<br>• Develop ethical IT professionals<br>• Strong academia-industry partnerships"}
+];
+var defR="🤔 Try asking about:<br>• HOD • Subjects • DBMS • CN • OOP<br>• Achievements • Facilities • Activities<br>• Students • Vision • Mission";
+function getAns(inp){
+  var q=inp.toLowerCase();
+  for(var i=0;i<faqs.length;i++){if(faqs[i].k.some(function(k){return q.includes(k);}))return faqs[i].a;}
+  return defR;
+}
+
+var fab=document.getElementById('fab');
+var cbox=document.getElementById('cbox');
+var cmsgs=document.getElementById('cmsgs');
+var cinput=document.getElementById('cinput');
+var qbtns=document.getElementById('qbtns');
+var open=false;
+
+["Who is HOD?","Subjects?","Facilities?","Vision?","Activities?"].forEach(function(q){
+  var b=document.createElement('button');b.className='qb';b.textContent=q;
+  b.onclick=function(){send(q);};qbtns.appendChild(b);
+});
+
+function addMsg(txt,isU){
+  var row=document.createElement('div');row.className=isU?'musr':'mbot';
+  var bub=document.createElement('div');bub.className=isU?'busr':'bbot';
+  bub.innerHTML=txt;row.appendChild(bub);cmsgs.appendChild(row);cmsgs.scrollTop=9999;
+}
+function send(txt){
+  var msg=txt||cinput.value.trim();if(!msg)return;
+  cinput.value='';addMsg(msg,true);
+  var tr=document.createElement('div');tr.className='mbot';tr.id='trow';
+  tr.innerHTML='<div class="bbot" style="color:#94A3B8;letter-spacing:3px;">● ● ●</div>';
+  cmsgs.appendChild(tr);cmsgs.scrollTop=9999;
+  setTimeout(function(){var t=document.getElementById('trow');if(t)t.remove();addMsg(getAns(msg),false);},700);
+}
+
+fab.onclick=function(){
+  open=!open;
+  cbox.style.display=open?'block':'none';
+  fab.textContent=open?'✕':'💬';
+  if(open&&cmsgs.children.length===0){
+    setTimeout(function(){addMsg("👋 Hi! I'm YCCE IT Assistant.<br>How can I help you today?",false);},300);
+  }
+};
+document.getElementById('ccls').onclick=function(){open=false;cbox.style.display='none';fab.textContent='💬';};
+cinput.addEventListener('keydown',function(e){if(e.key==='Enter')send();});
+document.getElementById('csend').onclick=function(){send();};
+</script>
+</body>
+</html>
